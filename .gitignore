@@ -1,0 +1,18 @@
+# Python virtual environments & bytecode
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Environment variables and local secrets
+.env
+.env.*
+*.pem
+*.ppk
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

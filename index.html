@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediStock — Cloud Medical Inventory Management</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #f4f7fb;
+      color: #1f2937;
+      line-height: 1.5;
+    }
+    header {
+      background-color: #0f4c81;
+      color: #ffffff;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 { font-size: 22px; }
+    nav a {
+      color: #ffffff;
+      text-decoration: none;
+      margin-left: 16px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+    nav a:hover { text-decoration: underline; }
+    .container {
+      max-width: 960px;
+      margin: 32px auto;
+      padding: 0 16px;
+    }
+    .alert {
+      padding: 12px 16px;
+      border-radius: 6px;
+      margin-bottom: 16px;
+      font-size: 14px;
+    }
+    .alert-success { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .alert-error { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .alert-warning { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .hero {
+      background: #ffffff;
+      border: 1px solid #dbe2ea;
+      border-radius: 8px;
+      padding: 32px;
+      margin-bottom: 24px;
+    }
+    .hero h2 { font-size: 26px; color: #0f4c81; margin-bottom: 12px; }
+    .hero p { margin-bottom: 20px; color: #374151; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 14px;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-primary { background-color: #0f4c81; color: #ffffff; }
+    .btn-primary:hover { background-color: #0c3d68; }
+    .btn-secondary { background-color: #e5e7eb; color: #1f2937; }
+    .btn-secondary:hover { background-color: #d1d5db; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #dbe2ea;
+      border-radius: 8px;
+      padding: 18px;
+    }
+    .card h3 { color: #0f4c81; font-size: 16px; margin-bottom: 8px; }
+    .card p { font-size: 14px; color: #4b5563; }
+    footer {
+      text-align: center;
+      color: #6b7280;
+      font-size: 13px;
+      margin: 36px 0 20px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>MediStock</h1>
+    <nav>
+      {% if logged_in %}
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+      {% else %}
+        <a href="{{ url_for('login') }}">Sign In</a>
+        <a href="{{ url_for('register') }}">Register</a>
+      {% endif %}
+    </nav>
+  </header>
+
+  <main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <section class="hero">
+      <h2>Cloud-Based Medical Inventory &amp; Automated Stock Monitoring</h2>
+      <p>
+        MediStock helps hospitals and healthcare staff track medicine quantities,
+        batch numbers, expiry dates, and minimum stock thresholds in real time using
+        Python Flask and AWS cloud services.
+      </p>
+      <div class="actions">
+        {% if logged_in %}
+          <a href="{{ url_for('dashboard') }}" class="btn btn-primary">Open Inventory Dashboard</a>
+        {% else %}
+          <a href="{{ url_for('login') }}" class="btn btn-primary">Sign In</a>
+          <a href="{{ url_for('register') }}" class="btn btn-secondary">Create Account</a>
+        {% endif %}
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h3>Amazon EC2 + IAM</h3>
+        <p>Hosts the Flask application with an attached IAM instance role for secure, keyless AWS API calls.</p>
+      </div>
+      <div class="card">
+        <h3>Amazon DynamoDB</h3>
+        <p>Stores user accounts and medicine inventory records in serverless NoSQL tables with real-time updates.</p>
+      </div>
+      <div class="card">
+        <h3>Role-Based Access</h3>
+        <p>Uses password hashing, Flask sessions, CSRF protection, and separate Admin and Staff permissions.</p>
+      </div>
+      <div class="card">
+        <h3>Amazon SNS Alerts</h3>
+        <p>Automatically sends email notifications to confirmed topic subscribers when stock falls below threshold.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    MediStock AWS Student Lab Project &bull; Synthetic Data Only (HTTP Lab Environment)
+  </footer>
+</body>
+</html>
